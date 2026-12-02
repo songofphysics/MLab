@@ -1,0 +1,31 @@
+name = "TrafficForecast"
+uuid = "09e6527a-1051-455a-8543-2cbb96389679"
+authors = ["Sangeet S."]
+version = "0.1.0"
+
+[deps]
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[weakdeps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+
+[extensions]
+TrafficForecastCUDAExt = "CUDA"
+
+[compat]
+# CUDA.jl is held at 5.x: 6.x failed to precompile on Julia 1.10 in testing (Dec 2026).
+CUDA = "5.8"
+KernelAbstractions = "0.9.38, 0.10"
+Random = "1.10"
+Statistics = "1.10"
+Test = "1.10"
+julia = "1.10"
+
+[extras]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "CUDA"]

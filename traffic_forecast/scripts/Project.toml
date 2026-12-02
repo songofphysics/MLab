@@ -1,0 +1,29 @@
+# Environment for the scripts in this folder: the TrafficForecast package
+# (this repository's ../src), plotting, and CUDA.jl for the GPU.
+# Set up once from the traffic_forecast folder:
+#     julia --project=scripts -e "using Pkg; Pkg.develop(path=\".\"); Pkg.instantiate()"
+#
+# CUDA_Runtime_jll and CUDA_Compiler_jll are listed directly so that the CUDA
+# 12.6 pin in LocalPreferences.toml takes effect (Julia only reads preferences
+# for packages named in this file) and so that setup.sh can download the CUDA
+# toolkit up front.
+
+[deps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+CUDA_Compiler_jll = "d1e2174e-dfdc-576e-b43e-73b79eb1aca8"
+CUDA_Runtime_jll = "76a88914-d11a-5bdc-97e0-2f5a05c973a2"
+CairoMakie = "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+DelimitedFiles = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+TrafficForecast = "09e6527a-1051-455a-8543-2cbb96389679"
+
+[sources]
+TrafficForecast = {path = ".."}
+
+[compat]
+# CUDA.jl is held at 5.x: 6.x failed to precompile on Julia 1.10 in testing (Dec 2026).
+CUDA = "5.8"
+CairoMakie = "0.15"
+DelimitedFiles = "1"
+Printf = "1.10"
+julia = "1.10"
