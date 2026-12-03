@@ -1,0 +1,8 @@
+# Pin the CUDA toolkit that CUDA.jl downloads to the 12.x series.
+# CUDA 13 dropped support for Pascal GPUs (GTX 10xx, compute capability 6.1).
+# Equivalent to running `using CUDA; CUDA.set_runtime_version!(v"12.6")` once.
+[CUDA_Runtime_jll]
+version = "12.6"
+
+[CUDA_Compiler_jll]
+version = "12.6"
